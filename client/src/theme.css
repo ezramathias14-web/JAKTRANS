@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef4fa;
+  --surface: #ffffff;
+  --surface-alt: #f4f8fc;
+  --text: #0b1f33;
+  --dim: #5b7186;
+  --border: #d7e3ef;
+  --accent: #0057a8;
+  --accent-ink: #ffffff;
+  --good: #1e8e4f;
+  --warn: #b45309;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1622;
+    --surface: #122334;
+    --surface-alt: #0e1d2e;
+    --text: #eaf3fb;
+    --dim: #93a9bd;
+    --border: #22384f;
+    --accent: #4da3e8;
+    --accent-ink: #06121f;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Departure-board style route chip */
+.route-chip {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Skeleton shimmer for loading states */
+@keyframes jak-shimmer {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+.skeleton {
+  animation: jak-shimmer 1.4s ease-in-out infinite;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

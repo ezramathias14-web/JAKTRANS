@@ -1,0 +1,9 @@
+{
+  "description": "A Jakarta public transportation journey planner with multimodal routes across TransJakarta, MRT, LRT and KRL, an interactive map, nearby stations, and saved favorite routes.",
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "JAKTRANS",
+  "platformVersion": 31,
+  "runtime": "typescript",
+  "slug": "jaktrans"
+}
